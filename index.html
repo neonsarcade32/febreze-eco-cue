@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Febreze Eco — Presentation Cue Sheet</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --charlie: #22c55e;
+    --nick: #38bdf8;
+    --ethan: #fb923c;
+    --amber: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  h1 { font-size: 1.45rem; font-weight: 800; }
+  .sub { font-size: .88rem; color: var(--muted); }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    position: sticky; top: 0; background: rgba(15,23,42,.95);
+    padding: 12px 0; z-index: 10; border-bottom: 1px solid var(--border); margin-bottom: 18px;
+  }
+  .btn {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 14px; border-radius: 999px; font-size: .88rem; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+  }
+  .btn:hover { border-color: #fff; }
+  .btn.active.all { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+  .btn.active.charlie { background: var(--charlie); color: #052e16; border-color: var(--charlie); }
+  .btn.active.nick { background: var(--nick); color: #082f49; border-color: var(--nick); }
+  .btn.active.ethan { background: var(--ethan); color: #431407; border-color: var(--ethan); }
+  .btn.mode { margin-left: auto; background: #1e3a8a; border-color: #3b82f6; }
+
+  .slide-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--border);
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .slide-card.charlie { border-left-color: var(--charlie); }
+  .slide-card.nick { border-left-color: var(--nick); }
+  .slide-card.ethan { border-left-color: var(--ethan); }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .slide-num { font-size: .82rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .badge {
+    font-size: .8rem; font-weight: 800; padding: 3px 11px; border-radius: 999px; text-transform: uppercase;
+  }
+  .badge.charlie { background: rgba(34,197,94,.2); color: #86efac; border: 1px solid var(--charlie); }
+  .badge.nick { background: rgba(56,189,248,.2); color: #7dd3fc; border: 1px solid var(--nick); }
+  .badge.ethan { background: rgba(251,146,60,.2); color: #fdba74; border: 1px solid var(--ethan); }
+  .title { font-size: 1.18rem; font-weight: 800; margin-bottom: 8px; }
+  .script-box {
+    background: #0b1220; border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; font-size: 1.04rem; margin-bottom: 10px; color: #f8fafc;
+  }
+  .script-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .07em; color: var(--amber); font-weight: 800; margin-bottom: 4px; }
+  .handoff {
+    background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.45);
+    border-radius: 10px; padding: 11px 14px; font-size: 1rem; font-weight: 600;
+  }
+  .handoff-tag {
+    font-size: .75rem; text-transform: uppercase; letter-spacing: .07em;
+    color: var(--amber); font-weight: 800; display: block; margin-bottom: 3px;
+  }
+  .cue { font-size: .86rem; color: var(--muted); margin-bottom: 10px; }
+
+  /* Focus (1 slide at a time) mode */
+  .focus-nav {
+    display: none; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  body.focus-mode .focus-nav { display: flex; }
+  body.focus-mode .slide-card { display: none; padding: 26px; }
+  body.focus-mode .slide-card.current { display: block; }
+  body.focus-mode .title { font-size: 1.5rem; }
+  body.focus-mode .script-box, body.focus-mode .handoff { font-size: 1.22rem; line-height: 1.65; }
+
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .controls, .focus-nav { display: none !important; }
+    .slide-card { background: #fff; border: 1px solid #cbd5e1; break-inside: avoid; display: block !important; }
+    .script-box, .handoff { background: #f8fafc; color: #000; border-color: #94a3b8; }
+    .title, .slide-num, .cue { color: #000; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Febreze Eco — Live Presentation Cue Sheet</h1>
+    <div class="sub">Fresh Air. Less Waste. More You. · Dec 14, 2026</div>
+  </div>
+  <button class="btn" onclick="window.print()">🖨️ Print / Save PDF</button>
+</header>
+
+<div class="controls">
+  <button class="btn active all" onclick="setFilter('all', this)">All (17)</button>
+  <button class="btn" onclick="setFilter('charlie', this)">🟢 Charlie (1, 4, 6, 10, 13, 17)</button>
+  <button class="btn" onclick="setFilter('nick', this)">🔵 Nick (2, 5, 8, 11, 14, 16)</button>
+  <button class="btn" onclick="setFilter('ethan', this)">🟠 Ethan (3, 7, 9, 12, 15)</button>
+  <button class="btn mode" id="mode-btn" onclick="toggleFocus()">🎯 Teleprompter Mode</button>
+</div>
+
+<div class="focus-nav">
+  <button class="btn" onclick="step(-1)">← Previous</button>
+  <span id="focus-status" style="font-weight:800;color:var(--amber)">Slide 1 of 17</span>
+  <button class="btn" onclick="step(1)">Next →</button>
+</div>
+
+<div id="slides"></div>
+
+<script>
+const slides = [
+  {
+    n: 1, speaker: 'charlie', next: 'Nick',
+    title: 'Title — Febreze Eco',
+    cue: 'Introduce the team (Charlie, Ethan, Nick), the product, and the tagline.',
+    scriptLabel: 'OPENING SCRIPT (~20 sec)',
+    script: '"Good morning everyone. Think about how many paper car air fresheners get tossed in the trash every single month just because the scent fades. Today, Ethan, Nick, and I are excited to introduce <strong>Febreze Eco</strong> — a reusable, custom laser-cut wood car air freshener with refillable scent oils under the Febreze brand. Our tagline says it all: <strong>Fresh Air. Less Waste. More You.</strong> Over the next few minutes, we\'ll walk you through the product, the market opportunity, our marketing plan, and our three-year financial outlook."',
+    handoff: '"To kick things off, I\'ll turn it over to <strong>Nick</strong> to introduce our company overview and mission."'
+  },
+  {
+    n: 2, speaker: 'nick', next: 'Ethan',
+    title: 'Company Overview & Market Mission',
+    cue: 'P&G / Febreze line · real wood + refillable oils + custom shapes · late 2027 online launch · Mission & 5–10 yr Vision.',
+    handoff: '"With our mission set, I\'ll pass it to <strong>Ethan</strong> to walk through the customer problem and how Febreze Eco solves it."'
+  },
+  {
+    n: 3, speaker: 'ethan', next: 'Charlie',
+    title: 'Product & Customer Need',
+    cue: 'Problem: paper fades & gets tossed · Solution: laser-cut wood (mirror or vent clip), refill drops, 10 scents, custom shapes.',
+    handoff: '"Now that you\'ve seen the product, <strong>Charlie</strong> will break down the $674 million industry behind it."'
+  },
+  {
+    n: 4, speaker: 'charlie', next: 'Nick',
+    title: 'Industry Overview & Market Opportunity',
+    cue: 'NAICS 325620 · $674.2M U.S. sales · TikTok/Reels visual trend · Barriers: $2 trees, leak-free oil, logo trademarks, mirror safety.',
+    handoff: '"Knowing the size of the industry, I\'ll hand it to <strong>Nick</strong> to zoom in on the exact drivers we\'re targeting."'
+  },
+  {
+    n: 5, speaker: 'nick', next: 'Charlie',
+    title: 'Target Market & Customer Profile',
+    cue: 'Primary: ages 16–30 · Secondary: parents/commuters 31–50 · $10–$20 kit / ~$6 refill · TikTok, IG, Shorts, Snapchat.',
+    handoff: '"Next, <strong>Charlie</strong> will translate that target audience into our market share and first-year sales goal."'
+  },
+  {
+    n: 6, speaker: 'charlie', next: 'Ethan',
+    title: 'Market Size, Share & Sales Potential',
+    cue: 'TAM (all U.S. drivers) · SAM (16–50 paying $10–$20) · 2027 goal: $250,000 ÷ $5M test market = 5% projected share.',
+    handoff: '"To hit that 5% share, we have to stand out — so I\'ll turn it over to <strong>Ethan</strong> to compare us against our three biggest competitors."'
+  },
+  {
+    n: 7, speaker: 'ethan', next: 'Nick',
+    title: 'Competitive Analysis: Three Major Competitors',
+    cue: 'Febreze Eco vs. Drift (no custom shapes/weak retail), Little Trees (disposable trash), Yankee Candle (older buyers).',
+    handoff: '"Building on that comparison, <strong>Nick</strong> will cover our unique value proposition and key SWOT highlights."'
+  },
+  {
+    n: 8, speaker: 'nick', next: 'Ethan',
+    title: 'Unique Value Proposition & SWOT',
+    cue: 'Only option combining real wood + laser-cut custom shapes + Febreze name · Strengths, Weaknesses, Opportunities, Threats.',
+    handoff: '"With our strengths and risks clear, <strong>Ethan</strong> will walk through the measurable goals guiding our rollout."'
+  },
+  {
+    n: 9, speaker: 'ethan', next: 'Charlie',
+    title: 'Marketing Goals & Objectives (SMART)',
+    cue: '$250K & 15,000 orders in 5 mos · 4.3/5 rating · 4+ customer tests in 2027 · 10+ school/team/creator partnerships by end of 2028.',
+    handoff: '"To reach those goals, <strong>Charlie</strong> will kick off the four Ps of our marketing mix with our product strategy."'
+  },
+  {
+    n: 10, speaker: 'charlie', next: 'Nick',
+    title: 'Marketing Mix: Product Strategy (4 Ps)',
+    cue: 'Wood + string/vent clip · states/hockey/initials/school logos · 10 launch scents · recyclable cardboard box · safety/ingredients.',
+    handoff: '"Now that you know what\'s in the box, I\'ll hand things off to <strong>Nick</strong> to explain how we priced our kits and refills."'
+  },
+  {
+    n: 11, speaker: 'nick', next: 'Ethan',
+    title: 'Marketing Mix: Pricing Strategy (4 Ps)',
+    cue: '$12.99 Standard · $15.99 Custom · $5.99 Refill · 15% off launch promo & $24.99 two-kit bundle · strong repeat refill margins.',
+    handoff: '"From pricing, <strong>Ethan</strong> will take us through place — how we manufacture and distribute Febreze Eco from 2027 to 2029."'
+  },
+  {
+    n: 12, speaker: 'ethan', next: 'Charlie',
+    title: 'Marketing Mix: Place & Supply Chain (4 Ps)',
+    cue: 'Phase 1 E-commerce (2027) → Phase 2 Retail tests (2028) → Phase 3 National scale (2029) · 4-step supply chain.',
+    handoff: '"Once the product is ready to ship, <strong>Charlie</strong> will walk through how we\'ll promote it to young drivers."'
+  },
+  {
+    n: 13, speaker: 'charlie', next: 'Nick',
+    title: 'Marketing Mix: Promotion Strategy (4 Ps)',
+    cue: 'Weekly TikTok/Reels/Shorts laser-cut clips · car detailing & student creators · seasonal drops · 15% code · box QR codes to reorder.',
+    handoff: '"To see that promotion in action, I\'ll pass it over to <strong>Nick</strong> to walk through our AIDA model and campaign messaging."'
+  },
+  {
+    n: 14, speaker: 'nick', next: 'Ethan',
+    title: 'AIDA Model & Sample Promotional Messaging',
+    cue: 'Attention (laser clips) → Interest (wood + 10 scents) → Desire (clean interior, less waste) → Action (15% off first kit).',
+    handoff: '"Now let\'s look at the numbers behind the plan — <strong>Ethan</strong> will break down our three-year financial projections."'
+  },
+  {
+    n: 15, speaker: 'ethan', next: 'Nick',
+    title: 'Financial Considerations: 3-Year Budget',
+    cue: '2027: $250K rev / $60K net · 2028: $400K / $115K · 2029: $600K / $195K · 3-Yr Total: $1.25M rev / $370K net income.',
+    handoff: '"With the budget mapped out, <strong>Nick</strong> will cover our launch timeline, operations, and how we\'ll track success."'
+  },
+  {
+    n: 16, speaker: 'nick', next: 'Charlie',
+    title: 'Implementation, Operations & Measures of Success',
+    cue: '2027–2029 milestones · ethics/logo permissions/mirror warning · HTTPS & 2-step logins · monthly KPIs (revenue, 4.3/5, repeat refills).',
+    handoff: '"To wrap everything up, I\'ll hand it back to <strong>Charlie</strong> to show why Febreze Eco is ready to compete."'
+  },
+  {
+    n: 17, speaker: 'charlie', next: 'Q&A (Slide 18)',
+    title: 'Conclusion: Why Febreze Eco Can Compete (+ Slide 18 Q&A)',
+    cue: 'Recap brand + $5.99 repeat refills + trends + $370K net income → deliver Our Ask → pause 1 sec → open Q&A.',
+    scriptLabel: 'CLOSING SCRIPT (~25 sec)',
+    script: '"Thanks, <strong>Nick</strong>. To bring everything together, here\'s why <strong>Febreze Eco</strong> is built to win.<br><br>Febreze Eco pairs a national brand drivers already trust with a fresh, customizable product built for repeat sales through our <strong>$5.99</strong> refill oils. It hits real trends — less throwaway plastic and visual designs made for TikTok and Instagram — while starting with a low-risk online launch in 2027 that scales to <strong>$370,000 in three-year net income</strong>.<br><br><strong>Our ask today is simple:</strong> approve the 2027 online launch, early custom design partnerships, and our growth-based marketing budget.<br><br><strong>Fresh Air. Less Waste. More You.</strong> <em>(pause 1 sec, click to Slide 18)</em>"',
+    handoff: '"Here are our sources — thank you all for listening, and we\'re happy to take any questions."'
+  }
+];
+
+let currentFilter = 'all';
+let focusMode = false;
+let focusIdx = 0;
+
+function visibleSlides() {
+  return currentFilter === 'all' ? slides : slides.filter(s => s.speaker === currentFilter);
+}
+
+function render() {
+  const list = visibleSlides();
+  if (focusIdx >= list.length) focusIdx = 0;
+  document.getElementById('slides').innerHTML = list.map((s, i) => `
+    <div class="slide-card ${s.speaker} ${i === focusIdx ? 'current' : ''}">
+      <div class="top-row">
+        <span class="slide-num">Slide ${s.n}</span>
+        <span class="badge ${s.speaker}">${s.speaker}</span>
+      </div>
+      <div class="title">${s.title}</div>
+      <div class="cue">📌 ${s.cue}</div>
+      ${s.script ? `<div class="script-box"><div class="script-label">${s.scriptLabel}</div>${s.script}</div>` : ''}
+      <div class="handoff">
+        <span class="handoff-tag">➡️ Hand off to ${s.next}</span>
+        ${s.handoff}
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('focus-status').textContent = `Slide ${list[focusIdx].n} (${focusIdx + 1} of ${list.length}) — ${list[focusIdx].speaker.toUpperCase()}`;
+}
+
+function setFilter(f, btn) {
+  currentFilter = f; focusIdx = 0;
+  document.querySelectorAll('.controls .btn:not(.mode)').forEach(b => b.className = 'btn');
+  btn.classList.add('active', f);
+  render();
+}
+
+function toggleFocus() {
+  focusMode = !focusMode;
+  document.body.classList.toggle('focus-mode', focusMode);
+  document.getElementById('mode-btn').textContent = focusMode ? '📋 Full List View' : '🎯 Teleprompter Mode';
+  render();
+}
+
+function step(delta) {
+  const list = visibleSlides();
+  focusIdx = (focusIdx + delta + list.length) % list.length;
+  render();
+}
+
+document.addEventListener('keydown', e => {
+  if (!focusMode) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); step(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
+
+render();
+</script>
+</body>
+</html>
